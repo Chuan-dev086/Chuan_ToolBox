@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f3f4f6;
+    --container-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #777777;
+    --label-color: #555555;
+    --panel-bg: #f9f9f9;
+    --panel-border: #e5e7eb;
+    --input-bg: #ffffff;
+    --input-border: #d1d5db;
+    --input-text: #333333;
+    --btn-sec-bg: #f0f0f0;
+    --btn-sec-hover: #e0e0e0;
+    --btn-sec-text: #333333;
+    --info-bg: #f0f7ff;
+    --info-text: #555555;
+}
+
+body.dark-mode {
+    --bg-color: #1e1e1e;
+    --container-bg: #1e1e1e;
+    --text-main: #569cd6;
+    --text-muted: #888888;
+    --label-color: #9cdcfe;
+    --panel-bg: #252526;
+    --panel-border: #333333;
+    --input-bg: #1e1e1e;
+    --input-border: #444444;
+    --input-text: #d4d4d4;
+    --btn-sec-bg: #333333;
+    --btn-sec-hover: #444444;
+    --btn-sec-text: #d4d4d4;
+    --info-bg: #1e2d3d;
+    --info-text: #9cdcfe;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--input-text);
+    display: flex;
+    overflow: hidden;
+    transition: background 0.3s;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: var(--container-bg);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    width: auto;
+    padding: 7px 14px;
+    font-size: 13px;
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    margin: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--btn-sec-hover);
+    transform: none;
+    box-shadow: none;
+}
+
+h1 {
+    text-align: center;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    font-size: 26px;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.main-layout {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.left-panel,
+.right-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.right-panel {
+    justify-content: center;
+}
+
+.tab-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 0;
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.mode-group {
+    transition: all 0.3s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--label-color);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="number"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--input-text);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px dashed var(--input-border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+input[type="file"]:hover {
+    border-color: #667eea;
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 42px;
+    padding: 4px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--input-bg);
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus,
+input[type="color"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.size-container {
+    display: flex;
+    gap: 15px;
+}
+
+.size-container div {
+    flex: 1;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(102, 126, 234, 0.25);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.qr-output {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.qr-display {
+    width: 100%;
+    max-width: 460px;
+    background: var(--input-bg);
+    padding: 24px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+}
+
+#qrcode {
+    display: inline-block;
+}
+
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button-group button {
+    margin-bottom: 0;
+    font-size: 14px;
+    padding: 10px;
+}
+
+.btn-secondary {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+}
+
+.btn-secondary:hover {
+    background: var(--btn-sec-hover);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.info-box {
+    width: 100%;
+    max-width: 460px;
+    background: var(--info-bg);
+    border-left: 4px solid #667eea;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--info-text);
+}
+
+.error {
+    background: #ffe0e0;
+    border-left-color: #ff6b6b;
+    color: #cc0000;
+}
+
+.success {
+    background: #e0ffe0;
+    border-left-color: #51cf66;
+    color: #00cc00;
+}
+
+@media (max-width: 768px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}

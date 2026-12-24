@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none';"
+    />
+    <title>QR code Generator</title>
+    <link rel="stylesheet" href="qr.css"/>
+</head>
+<body>
+<div class="container">
+    <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Toggle dark mode"
+    >
+        ☀️ Light Mode
+    </button>
+    <h1>🎯 QR code Generator</h1>
+    <p class="subtitle">Quickly create custom QR codes</p>
+
+    <div class="main-layout">
+        <div class="left-panel">
+            <div class="tab-group" role="tablist">
+                <button
+                        type="button"
+                        class="tab-btn active"
+                        id="tabText"
+                        role="tab"
+                        aria-selected="true"
+                >
+                    📝 Text / URL
+                </button>
+                <button
+                        type="button"
+                        class="tab-btn"
+                        id="tabWifi"
+                        role="tab"
+                        aria-selected="false"
+                >
+                    📶 Wi-Fi
+                </button>
+            </div>
+
+            <form id="qrForm">
+                <div id="textGroup" class="mode-group">
+                    <div class="form-group">
+                        <label for="content">📝 Content</label>
+                        <input
+                                type="text"
+                                id="content"
+                                placeholder="Enter URL or text..."
+                                value="https://www.google.com"
+                        />
+                    </div>
+                </div>
+
+                <div id="wifiGroup" class="mode-group hidden">
+                    <div class="form-group">
+                        <label for="wifiSsid">📶 Network Name (SSID)</label>
+                        <input
+                                type="text"
+                                id="wifiSsid"
+                                placeholder="Enter Wi-Fi name"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="wifiPassword">🔑 Password</label>
+                        <input
+                                type="password"
+                                id="wifiPassword"
+                                autocomplete="new-password"
+                                placeholder="Enter Wi-Fi password"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="wifiEncryption">🔒 Encryption</label>
+                        <select id="wifiEncryption">
+                            <option value="WPA">WPA/WPA2/WPA3</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">None (Open Network)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="logoInput">🖼️ Center Logo (Optional)</label>
+                    <input type="file" id="logoInput" accept="image/*"/>
+                </div>
+
+                <div class="form-group">
+                    <label for="errorCorrection">🛡️ Error Correction Level</label>
+                    <select id="errorCorrection">
+                        <option value="L">L - Low (7%)</option>
+                        <option value="M" selected>M - Medium (15%)</option>
+                        <option value="Q">Q - Quartile (25%)</option>
+                        <option value="H">H - High (30%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🎨 Colors</label>
+                    <div class="size-container">
+                        <div>
+                            <label for="fgColor" style="margin-bottom: 5px"
+                            >Pattern Color</label
+                            >
+                            <input type="color" id="fgColor" value="#000000"/>
+                        </div>
+                        <div>
+                            <label for="bgColor" style="margin-bottom: 5px"
+                            >Background</label
+                            >
+                            <input type="color" id="bgColor" value="#ffffff"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>📏 Size</label>
+                    <div class="size-container">
+                        <div>
+                            <label for="width" style="margin-bottom: 5px"
+                            >Width (px)</label
+                            >
+                            <input
+                                    type="number"
+                                    id="width"
+                                    min="100"
+                                    max="2000"
+                                    value="250"
+                                    placeholder="Width"
+                            />
+                        </div>
+                        <div>
+                            <label for="height" style="margin-bottom: 5px"
+                            >Height (px)</label
+                            >
+                            <input
+                                    type="number"
+                                    id="height"
+                                    min="100"
+                                    max="2000"
+                                    value="250"
+                                    placeholder="Height"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="right-panel">
+            <div class="qr-output">
+                <div class="qr-display show" id="qrDisplay">
+                    <div id="qrcode"></div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" id="downloadBtn">
+                            📥 Download
+                        </button>
+                        <button type="button" class="btn-secondary" id="copyBtn">
+                            📋 Copy
+                        </button>
+                    </div>
+                </div>
+                <div
+                        class="info-box"
+                        id="message"
+                        role="status"
+                        aria-live="polite"
+                ></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="./vendor/qrcode.min.js"></script>
+<script src="qr.js"></script>
+</body>
+</html>

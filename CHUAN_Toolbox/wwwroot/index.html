@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chuan's Toolbox</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            font-family: 'Segoe UI', 'JetBrains Mono', monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #252526;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar h2 {
+            padding: 20px;
+            font-size: 18px;
+            color: #569cd6;
+            border-bottom: 1px solid #333;
+            letter-spacing: 1px;
+        }
+
+        .nav-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #cccccc;
+            text-decoration: none;
+            display: block;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #2a2d2e;
+            color: #ffffff;
+        }
+
+        .nav-item.active {
+            background: #37373d;
+            color: #ffffff;
+            border-left-color: #569cd6;
+        }
+
+        .main-content {
+            flex: 1;
+            position: relative;
+            background: #1e1e1e;
+            overflow: hidden;
+        }
+
+        .module-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none;
+        }
+
+        .module-frame.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<nav class="sidebar">
+    <h2>🛠️ Toolbox</h2>
+    <a class="nav-item active" onclick="switchModule('qr', this)">📱 QR Code Generator</a>
+    <a class="nav-item" onclick="switchModule('hasher', this)">🔒 Password Hasher</a>
+    <a class="nav-item" onclick="switchModule('calc', this)">🧮 Calculator</a>
+</nav>
+
+<main class="main-content">
+    <iframe id="frame-qr" class="module-frame active" src="qr-generator/index.html"></iframe>
+    <iframe id="frame-hasher" class="module-frame" src="password-hasher/index.html"></iframe>
+    <iframe id="frame-calc" class="module-frame" src="calculator/index.html"></iframe>
+</main>
+
+<script>
+    function switchModule(moduleName, element) {
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        element.classList.add('active');
+        document.querySelectorAll('.module-frame').forEach(frame => frame.classList.remove('active'));
+        document.getElementById(`frame-${moduleName}`).classList.add('active');
+    }
+
+    // Bridge messages between the calculator iframe and C# WebView2 host
+    const calcFrame = document.getElementById("frame-calc");
+
+    // 1. iframe -> main page -> C#
+    window.addEventListener("message", (event) => {
+        if (event.data && event.data.action === "calc") {
+            if (window.chrome && window.chrome.webview) {
+                window.chrome.webview.postMessage(event.data);
+            }
+        }
+    });
+
+    // 2. C# -> main page -> iframe
+    if (window.chrome && window.chrome.webview) {
+        window.chrome.webview.addEventListener("message", (event) => {
+            if (event.data && event.data.action === "calcResult" && calcFrame && calcFrame.contentWindow) {
+                calcFrame.contentWindow.postMessage(event.data, "*");
+            }
+        });
+    }
+</script>
+</body>
+</html>

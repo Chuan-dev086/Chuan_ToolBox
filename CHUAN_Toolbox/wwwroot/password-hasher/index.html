@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Hasher</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load local bcryptjs library for offline support -->
+    <script src="./vendor/bcrypt.min.js"></script>
+</head>
+<body>
+<div class="container">
+    <h1>🔐 Password Hasher & Verifier</h1>
+    <p class="subtitle">Secure client-side bcrypt hashing (Salt Rounds: 10)</p>
+
+    <div class="main-layout">
+        <!-- Left panel: Generate hash -->
+        <div class="panel">
+            <h2>1. Generate Hash</h2>
+            <div class="form-group">
+                <label for="genPassword">Plain Password</label>
+                <input type="text" id="genPassword" placeholder="Enter password to hash..." autocomplete="off">
+            </div>
+            <button id="generateBtn" class="btn-primary">⚡ Generate Hash</button>
+
+            <div class="form-group">
+                <label for="hashOutput">Generated Hash (Click to Copy)</label>
+                <textarea id="hashOutput" readonly placeholder="Hash will appear here..."></textarea>
+            </div>
+        </div>
+
+        <!-- Right panel: Verify hash -->
+        <div class="panel">
+            <h2>2. Verify Password</h2>
+            <div class="form-group">
+                <label for="verifyPassword">Plain Password</label>
+                <input type="text" id="verifyPassword" placeholder="Enter original password..." autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="verifyHash">Bcrypt Hash</label>
+                <textarea id="verifyHash" placeholder="Paste hash here to verify..."></textarea>
+            </div>
+            <button id="verifyBtn" class="btn-secondary">🔍 Verify Match</button>
+
+            <div id="verifyResult" class="result-box hidden"></div>
+        </div>
+    </div>
+</div>
+
+<script src="password-hasher/script.js"></script>
+</body>
+</html>
