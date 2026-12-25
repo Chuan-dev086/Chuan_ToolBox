@@ -16,6 +16,15 @@ A lightweight Windows desktop toolbox built with **C# (WPF) + WebView2**, combin
 ## Getting Started
 
 1. Clone the repository:
+   
    ```bash
    git clone [https://github.com/Chuan-dev086/Chuan_ToolBox.git](https://github.com/Chuan-dev086/Chuan_ToolBox.git)
+   ```
+
+Open CHUAN_Toolbox.slnx in JetBrains Rider or Visual Studio.
+
+Build and run the project on Windows (requires Microsoft Edge WebView2 Runtime).
+
+License
+MIT
    
